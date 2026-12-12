@@ -20,7 +20,7 @@ const PIECE_GLYPH = { w: { q: '♕', r: '♖', b: '♗', n: '♘' }, b: { q: '�
  * Interactive board. `myColor` is the side the local player may move ('w' | 'b' | null for none).
  * `onMove({from,to,promotion})` returns true when the move was accepted.
  */
-export default function Board({ game, fen, orientation = 'white', myColor, onMove, lastMove, memes, onMemeEnd }) {
+export default function Board({ game, fen, orientation = 'white', myColor, onMove, lastMove, memes, memesHidden = false, onMemeEnd }) {
   const [selected, setSelected] = useState(null);
   const [promotion, setPromotion] = useState(null); // {from, to} awaiting piece choice
 
@@ -87,7 +87,10 @@ export default function Board({ game, fen, orientation = 'white', myColor, onMov
         }}
       />
 
-      <MemeLayer memes={memes} orientation={orientation} onEnd={onMemeEnd} />
+      {/* Hidden, not unmounted, while replaying: memes must still finish or the bot waits forever. */}
+      <div className={memesHidden ? 'invisible' : ''}>
+        <MemeLayer memes={memes} orientation={orientation} onEnd={onMemeEnd} />
+      </div>
 
       {promotion && (
         <div className="absolute inset-0 z-40 flex items-center justify-center bg-text/40 backdrop-blur-[2px]">

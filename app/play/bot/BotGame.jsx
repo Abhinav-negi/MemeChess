@@ -8,6 +8,7 @@ import { useMemeChess } from '@/hooks/useMemeChess';
 import { useBot } from '@/hooks/useBot';
 import { getBot } from '@/lib/bots';
 import { playSound } from '@/lib/sound';
+import { takebackPlies } from '@/lib/takeback';
 
 const SAVE_KEY = 'memechess:bot-game';
 
@@ -68,7 +69,7 @@ function Game({ setup, onNewGame, onRematch }) {
   const myColor = setup.color;
   const botColor = myColor === 'w' ? 'b' : 'w';
   const chess = useMemeChess();
-  const { fen, game, makeMove, loadPgn, result, resign, memesSettled } = chess;
+  const { fen, game, makeMove, loadPgn, result, resign, undo, memesSettled } = chess;
   const [flipped, setFlipped] = useState(false);
   const [showEval, setShowEval] = useState(false);
 
@@ -95,6 +96,7 @@ function Game({ setup, onNewGame, onRematch }) {
   // The bot thinks while memes play but only moves once they've finished.
   const { failed } = useBot({ bot, botColor, fen, active: !result, hold: !memesSettled, onMove: makeMove });
   const inProgress = !result && game.history().length > 0;
+  const takeback = result ? 0 : takebackPlies(game, myColor);
 
   const onMove = useCallback((m) => Boolean(makeMove(m)), [makeMove]);
   const mine = myColor === 'w' ? 'white' : 'black';
@@ -132,6 +134,7 @@ function Game({ setup, onNewGame, onRematch }) {
             {showEval ? 'Hide eval' : 'Show eval'}
           </button>
           <button className="btn-ghost flex-1" onClick={() => setFlipped((f) => !f)}>Flip</button>
+          <button className="btn-ghost flex-1" onClick={() => undo(takeback)} disabled={!takeback}>Take back</button>
           {!result && (
             <ConfirmButton className="btn-danger flex-1" onConfirm={() => resign(myColor)} label="Resign" confirmLabel="Confirm" />
           )}

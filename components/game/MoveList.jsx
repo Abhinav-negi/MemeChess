@@ -10,7 +10,7 @@ const MARK = {
 };
 
 /** SAN moves in numbered pairs, annotated with move quality. Scrolls to the latest move. */
-export default function MoveList({ history, qualities }) {
+export default function MoveList({ history, qualities, currentPly = history.length, onSelect }) {
   const endRef = useRef(null);
 
   useEffect(() => {
@@ -24,14 +24,17 @@ export default function MoveList({ history, qualities }) {
     const move = history[ply];
     if (!move) return <span />;
     const mark = MARK[qualities[ply + 1]];
-    const isLast = ply === history.length - 1;
+    const isCurrent = ply + 1 === currentPly;
     return (
-      <span
-        className={`rounded px-1.5 py-0.5 font-mono ${isLast ? 'bg-raised text-text' : ''} ${mark?.className ?? 'text-text'}`}
+      <button
+        type="button"
+        onClick={() => onSelect?.(ply + 1)}
+        aria-current={isCurrent ? 'step' : undefined}
+        className={`rounded px-1.5 py-0.5 text-left font-mono transition-colors hover:bg-raised ${isCurrent ? 'bg-raised text-text' : ''} ${mark?.className ?? 'text-text'}`}
       >
         {move.san}
         {mark?.glyph}
-      </span>
+      </button>
     );
   };
 

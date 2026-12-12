@@ -153,6 +153,23 @@ export function useMemeChess() {
     [showMemes]
   );
 
+  /** Takes back the last `plies` moves, dropping their verdicts, pending analysis and memes. */
+  const undo = useCallback((plies) => {
+    if (!plies || resignedRef.current) return;
+    const g = cloneGame(gameRef.current);
+    for (let i = 0; i < plies; i++) g.undo();
+    const length = g.history().length;
+    for (const [pendingFen, ctx] of Object.entries(pendingRef.current)) {
+      if (ctx.ply > length) delete pendingRef.current[pendingFen];
+    }
+    statsRef.current.consecutiveChecks = 0;
+    setQualities((q) => Object.fromEntries(Object.entries(q).filter(([ply]) => Number(ply) <= length)));
+    setMemes([]);
+    setAwaitingFen(null);
+    gameRef.current = g;
+    setGame(g);
+  }, []);
+
   const getGame = useCallback(() => gameRef.current, []);
   const removeMeme = useCallback((id) => setMemes((ms) => ms.filter((m) => m.id !== id)), []);
 
@@ -173,6 +190,7 @@ export function useMemeChess() {
     memesSettled: !awaitingFen && memes.length === 0,
     makeMove,
     loadPgn,
+    undo,
     resign,
     resigned,
     result: getResult(game, resigned),

@@ -3,6 +3,7 @@ import { Chess } from 'chess.js';
 import { selectMeme, shouldShowMeme, getResignMeme } from '../lib/memes/selectMeme';
 import { getRandomVideo, MEME_CATALOG, FALLBACKS } from '../lib/memes/catalog';
 import { classifyMove } from '../lib/classifyMove';
+import { takebackPlies } from '../lib/takeback';
 
 // Plays `moves` from `fen` and returns the game plus the last verbose move.
 function play(moves, fen) {
@@ -136,5 +137,19 @@ describe('online move replay', () => {
     expect(bad.corrupt).toBe(true);
     expect(bad.pgn).toContain('1. e4 e5');
     expect(bad.pgn).not.toContain('Nf3');
+  });
+});
+
+describe('takebackPlies', () => {
+  it('undoes my move plus the reply, or just my move while the bot is thinking', () => {
+    expect(takebackPlies(play(['e4', 'e5']).game, 'w')).toBe(2);
+    expect(takebackPlies(play(['e4']).game, 'w')).toBe(1);
+    expect(takebackPlies(new Chess(), 'w')).toBe(0);
+  });
+
+  it('as Black, the bot\'s first move alone cannot be taken back', () => {
+    expect(takebackPlies(play(['e4']).game, 'b')).toBe(0);
+    expect(takebackPlies(play(['e4', 'e5']).game, 'b')).toBe(1);
+    expect(takebackPlies(play(['e4', 'e5', 'Nf3']).game, 'b')).toBe(2);
   });
 });
