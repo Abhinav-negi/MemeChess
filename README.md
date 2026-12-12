@@ -1,9 +1,11 @@
 # MemeChess
 
+**▶ Play it now: https://memechess-psi.vercel.app**
+
 Chess where the engine roasts you. Stockfish evaluates every move. When the evaluation swings (a blunder, a best move, a fork, a check, a checkmate), a meme video plays **on the square of the last move**.
 
 Two ways to play:
-- **vs Bot**: five bots from ~400 to ~2000, all Stockfish with different skill and depth.
+- **vs Bot**: five bots from 300 to 2700 Elo, all Stockfish with different skill and depth.
 - **vs Friend**: create a game, send the link, and play in real time (Supabase). No account needed.
 
 ## Stack
