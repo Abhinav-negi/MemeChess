@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Chess } from 'chess.js';
 import { selectMeme, shouldShowMeme, getResignMeme } from '../lib/memes/selectMeme';
-import { getRandomVideo, MEME_CATALOG, FALLBACKS } from '../lib/memes/catalog';
+import { getRandomVideo, allMemeUrls, MEME_CATALOG, FALLBACKS } from '../lib/memes/catalog';
 import { classifyMove } from '../lib/classifyMove';
 import { takebackPlies } from '../lib/takeback';
 
@@ -78,6 +78,15 @@ describe('selectMeme', () => {
 
   it('resign meme sits on the resigning king', () => {
     expect(squares(getResignMeme(new Chess(), 'b'))).toEqual(['e8']);
+  });
+
+  it('resign meme plays full length; other clips stay trimmed to 4 s', () => {
+    const [m] = getResignMeme(new Chess(), 'w').memes;
+    expect(m.full).toBe(true);
+    expect(m.videoUrl).not.toContain('eo_4');
+    expect(allMemeUrls().filter((u) => u.includes('/resign_'))).toEqual([m.videoUrl]);
+    expect(getRandomVideo('best_move')).toContain('eo_4');
+    expect(selectMeme(play(['f3', 'e5', 'g4', 'Qh4#'])).memes.every((x) => !x.full)).toBe(true);
   });
 });
 

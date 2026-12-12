@@ -5,6 +5,9 @@ import { setMemePlaying, useMuted } from '@/lib/sound';
 import { posterUrl } from '@/lib/memes/catalog';
 
 const MAX_MS = 4500; // clips are trimmed to 4 s on the CDN; this guards stalled loads
+// Full-length clips: time to start, then how long playback may stall before we give up.
+const FULL_START_MS = 20000;
+const FULL_STALL_MS = 5000;
 
 // Square → percent offsets, so memes stay aligned at any board size and orientation.
 export function squarePosition(square, orientation) {
@@ -46,14 +49,23 @@ function MemeVideo({ meme, muted, style, onEnd }) {
   useEffect(() => {
     const video = ref.current;
     const done = () => onEnd(meme.id);
-    const timer = setTimeout(done, MAX_MS);
+    let timer = setTimeout(done, meme.full ? FULL_START_MS : MAX_MS);
+    // Full clips end on `ended`; the timer only fires if playback stops making progress.
+    const progress = () => {
+      clearTimeout(timer);
+      timer = setTimeout(done, FULL_STALL_MS);
+    };
+    if (meme.full) video.addEventListener('timeupdate', progress);
     // Autoplay with sound can be refused; retry muted rather than skipping the meme.
     video.play().catch(() => {
       video.muted = true;
       video.play().catch(done);
     });
-    return () => clearTimeout(timer);
-  }, [meme.id, onEnd]);
+    return () => {
+      clearTimeout(timer);
+      video.removeEventListener('timeupdate', progress);
+    };
+  }, [meme.id, meme.full, onEnd]);
 
   return (
     <div className="meme-pop absolute h-[12.5%] w-[12.5%]" style={style}>

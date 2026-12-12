@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 const SETTLE_CAP_MS = 5000; // never wait longer than this for the last meme
+const RESIGN_CAP_MS = 30000; // the resign clip plays in full (15 s), so wait for it
 const TALLY = [
   { key: 'best', label: 'Best', tone: 'text-accent' },
   { key: 'inaccuracy', label: 'Inaccuracies', tone: 'text-warn' },
@@ -31,12 +32,13 @@ export default function GameOverModal({ result, myColor, actions, settled, quali
   const cardRef = useRef(null);
   const key = result && `${result.winner}-${result.reason}`;
   const open = Boolean(result) && dismissedFor !== key && (settled || timedOutFor === key);
+  const cap = result?.reason === 'resignation' ? RESIGN_CAP_MS : SETTLE_CAP_MS;
 
   useEffect(() => {
     if (!key || settled) return;
-    const t = setTimeout(() => setTimedOutFor(key), SETTLE_CAP_MS);
+    const t = setTimeout(() => setTimedOutFor(key), cap);
     return () => clearTimeout(t);
-  }, [key, settled]);
+  }, [key, settled, cap]);
 
   useEffect(() => {
     if (!open) return;
