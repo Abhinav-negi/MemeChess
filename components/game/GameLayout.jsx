@@ -19,8 +19,8 @@ const PILL = {
  * Board-centric game page shared by bot and friend modes:
  * [eval | board] with player cards above/below, and a side panel with moves and actions.
  */
-export default function GameLayout({ chess, orientation, myColor, onMove, showEval = false, top, bottom, panelTop, actions, modalActions }) {
-  const { game, fen, history, lastMove, evaluation, mate, qualities, memes, removeMeme, result } = chess;
+export default function GameLayout({ chess, orientation, myColor, onMove, showEval = false, top, bottom, panelTop, actions, modalActions, shareText }) {
+  const { game, fen, history, lastMove, evaluation, mate, qualities, memes, removeMeme, result, memesSettled } = chess;
   const lastQuality = qualities[history.length];
   const turn = game.turn();
   const playing = !result;
@@ -57,9 +57,9 @@ export default function GameLayout({ chess, orientation, myColor, onMove, showEv
           <div className="flex items-center justify-between border-b border-border px-3 py-2">
             <h2 className="text-sm font-semibold text-text">Moves</h2>
             <span
-              key={history.length}
-              className={`pill-in rounded-full border px-2 py-0.5 text-xs font-medium ${lastQuality ? PILL[lastQuality] : 'border-transparent text-muted'}`}
-              aria-live="polite"
+              // Re-animates when the verdict arrives, not when the move is made.
+              key={`${history.length}-${lastQuality ?? ''}`}
+              className={`pill-in rounded-full border px-2 py-0.5 text-xs font-medium ${lastQuality ? PILL[lastQuality] : 'border-transparent text-muted'} ${lastQuality === 'blunder' ? 'pill-shake' : ''}`}
             >
               {lastQuality ? QUALITY_LABELS[lastQuality] : playing ? `${turn === 'w' ? 'White' : 'Black'} to move` : 'Finished'}
             </span>
@@ -69,7 +69,20 @@ export default function GameLayout({ chess, orientation, myColor, onMove, showEv
         <div className="flex flex-wrap gap-2">{actions}</div>
       </aside>
 
-      <GameOverModal result={result} myColor={myColor} actions={modalActions} />
+      {/* One stable region so screen readers announce each move and its verdict. */}
+      <p className="sr-only" aria-live="polite">
+        {lastMove ? `${lastMove.color === 'w' ? 'White' : 'Black'} played ${lastMove.san}${lastQuality ? `, ${QUALITY_LABELS[lastQuality]}` : ''}.` : ''}
+      </p>
+
+      <GameOverModal
+        result={result}
+        myColor={myColor}
+        actions={modalActions}
+        settled={memesSettled}
+        qualities={qualities}
+        pgn={game.pgn()}
+        shareText={shareText}
+      />
     </div>
   );
 }

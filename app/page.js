@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import HeroDemo from '@/components/home/HeroDemo';
 import { BOTS } from '@/lib/bots';
-import { SITE_URL } from '@/lib/site';
+import { FRIEND_MODE, SITE_URL } from '@/lib/site';
 
 // Annotation glyphs are the page's only colour: teal for good moves, red for bad, ink for the rest.
 const MEME_SHEET = [
@@ -15,6 +15,8 @@ const MEME_SHEET = [
   { glyph: '=N', tone: 'text-warn', name: 'Under-promotion', where: 'on the knight nobody asked for' },
   { glyph: '½', tone: 'text-muted', name: 'Stalemate', where: 'on every piece still on the board' },
 ];
+
+export const metadata = { alternates: { canonical: '/' } };
 
 const JSON_LD = {
   '@context': 'https://schema.org',
@@ -48,7 +50,7 @@ export default function Home() {
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link href="/play/bot" className="btn h-12 px-7 text-base">Play a bot</Link>
-            <Link href="/play/friend" className="btn-ghost h-12 px-7 text-base">Invite a friend</Link>
+            {FRIEND_MODE && <Link href="/play/friend" className="btn-ghost h-12 px-7 text-base">Invite a friend</Link>}
           </div>
         </div>
         <HeroDemo />
@@ -96,7 +98,10 @@ export default function Home() {
       </section>
 
       <footer className="flex flex-col gap-2 border-t border-border py-8 text-sm leading-6 text-muted md:flex-row md:justify-between">
-        <span>Meme Chess is free and open source (MIT).</span>
+        <span>
+          Meme Chess is free and open source (MIT). Analysis by{' '}
+          <a href="https://stockfishchess.org" className="underline underline-offset-4 hover:text-text">Stockfish</a> (GPLv3).
+        </span>
         <a href="https://github.com/Abhinav-negi/MemeChess" className="underline-offset-4 hover:text-text hover:underline">
           Source on GitHub
         </a>

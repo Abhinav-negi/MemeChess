@@ -32,7 +32,7 @@ export default function BotPicker({ onStart }) {
                   alt={bot.name}
                   fill
                   sizes="(min-width: 1024px) 200px, 45vw"
-                  className="object-cover transition duration-300 group-hover:scale-105"
+                  className="object-cover transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 />
                 <span className="absolute left-2 top-2 rounded bg-surface/90 px-2 py-0.5 font-mono text-xs text-text backdrop-blur">
                   {bot.elo}

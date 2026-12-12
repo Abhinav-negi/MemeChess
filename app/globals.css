@@ -13,7 +13,6 @@
   --color-warn: #b86e00;
   --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
@@ -77,7 +76,30 @@ body {
   letter-spacing: -0.1em;
 }
 
+/* Game-over sheet: backdrop fades, card rises a little. */
+@keyframes backdrop-in { from { opacity: 0; } }
+@keyframes card-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+.modal-backdrop { animation: backdrop-in 150ms ease-out; }
+.modal-card { animation: card-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+/* A blunder verdict gets one small shake. */
+@keyframes pill-shake {
+  0%, 100% { transform: none; }
+  25% { transform: translateX(-2px); }
+  75% { transform: translateX(2px); }
+}
+.pill-shake { animation: pill-in 180ms ease-out, pill-shake 240ms ease-in-out 180ms; }
+
+/* King in check: the red glow pulses once. */
+@keyframes check-pulse { from { background-size: 30% 30%; } to { background-size: 100% 100%; } }
+
+@keyframes capture-in { from { opacity: 0; transform: translateX(-4px); } }
+.capture-in { animation: capture-in 200ms ease-out; }
+
+.confirm-armed { border-color: var(--color-danger); color: var(--color-danger); }
+
 @media (prefers-reduced-motion: reduce) {
-  .meme-pop, .pill-in, .thinking-dots { animation: none; }
+  .meme-pop, .pill-in, .pill-shake, .thinking-dots, .modal-backdrop, .modal-card, .capture-in { animation: none; }
+  [style*='check-pulse'] { animation: none !important; }
 }
 

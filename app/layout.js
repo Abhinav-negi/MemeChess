@@ -13,7 +13,6 @@ export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: 'Meme Chess: play chess vs Stockfish, every blunder gets a meme', template: '%s · Meme Chess' },
   description,
-  alternates: { canonical: '/' },
   openGraph: { title: 'Meme Chess', description, type: 'website', siteName: 'Meme Chess' },
   twitter: { card: 'summary_large_image' },
 };

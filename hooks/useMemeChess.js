@@ -27,6 +27,7 @@ export function useMemeChess() {
   const pendingRef = useRef({}); // fen after move -> move context waiting for its eval
   const statsRef = useRef(freshStats());
   const memeIdRef = useRef(0);
+  const resignedRef = useRef(null);
 
   const gameOver = game.isGameOver() || Boolean(resigned);
 
@@ -39,7 +40,7 @@ export function useMemeChess() {
     (ctx, evaluation, quality, evalLoss) => {
       const stats = statsRef.current;
       if (quality === 'blunder') stats.blunderCount += 1;
-      if (!shouldShowMeme({ game: ctx.game, quality, evalLoss })) return;
+      if (!shouldShowMeme({ game: ctx.game, move: ctx.move, quality, evalLoss, wasInCheck: ctx.wasInCheck })) return;
       const picked = selectMeme({
         game: ctx.game,
         move: ctx.move,
@@ -85,6 +86,7 @@ export function useMemeChess() {
   /** Plays a move ({from,to,promotion} or SAN). Returns the verbose move or null if illegal. */
   const makeMove = useCallback(
     (input) => {
+      if (resignedRef.current) return null;
       const g = cloneGame(gameRef.current);
       if (g.isGameOver()) return null;
       const fenBefore = g.fen();
@@ -144,24 +146,12 @@ export function useMemeChess() {
 
   const resign = useCallback(
     (color) => {
+      resignedRef.current = color;
       setResigned(color);
       showMemes(getResignMeme(gameRef.current, color));
     },
     [showMemes]
   );
-
-  const reset = useCallback(() => {
-    const fresh = new Chess();
-    gameRef.current = fresh;
-    evalsRef.current = {};
-    pendingRef.current = {};
-    statsRef.current = freshStats();
-    setQualities({});
-    setMemes([]);
-    setResigned(null);
-    setAwaitingFen(null);
-    setGame(fresh);
-  }, []);
 
   const getGame = useCallback(() => gameRef.current, []);
   const removeMeme = useCallback((id) => setMemes((ms) => ms.filter((m) => m.id !== id)), []);
@@ -185,14 +175,13 @@ export function useMemeChess() {
     loadPgn,
     resign,
     resigned,
-    reset,
     result: getResult(game, resigned),
   };
 }
 
 function moveSound(game, move) {
   if (game.isCheckmate()) return 'checkmate';
-  if (game.isStalemate()) return 'stalemate';
+  if (game.isDraw()) return 'stalemate';
   if (game.isCheck()) return 'check';
   if (move.flags.includes('k') || move.flags.includes('q')) return 'castle';
   if (move.captured) return 'capture';

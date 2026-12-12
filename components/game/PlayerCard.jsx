@@ -30,10 +30,15 @@ export default function PlayerCard({ name, subtitle, avatar, img, color, history
         <div className="flex items-center gap-2">
           <span className="truncate text-sm font-semibold text-text">{name}</span>
           {subtitle && <span className="truncate text-xs text-muted">{subtitle}</span>}
-          {thinking && <span className="thinking-dots text-xs text-accent" aria-label="Thinking">●●●</span>}
+          {thinking && (
+            <span className="text-xs text-accent">
+              <span className="thinking-dots" aria-hidden>●●●</span>
+              <span className="sr-only">Thinking</span>
+            </span>
+          )}
         </div>
         <div className="flex h-4 items-center gap-1 text-xs leading-none text-muted">
-          <span className="tracking-[-0.15em]">{pieces.map((p) => GLYPH[p]).join('')}</span>
+          <span key={pieces.length} className="capture-in tracking-[-0.15em]">{pieces.map((p) => GLYPH[p]).join('')}</span>
           {lead > 0 && <span className="ml-1 font-mono">+{lead}</span>}
         </div>
       </div>

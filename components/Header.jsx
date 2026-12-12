@@ -4,11 +4,12 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { setMusic, setMuted, startMusicOnFirstGesture, useMuted, useMusic } from '@/lib/sound';
+import { FRIEND_MODE } from '@/lib/site';
 
 const NAV = [
   { href: '/play/bot', label: 'Play Bot', short: 'Bot' },
   { href: '/play/friend', label: 'Play a Friend', short: 'Friend' },
-];
+].filter((item) => FRIEND_MODE || item.href !== '/play/friend');
 
 // Sizes and spacing on the 8px grid: 64px bar, 32px controls, 8/16/32px gaps.
 export default function Header() {

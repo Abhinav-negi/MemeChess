@@ -13,6 +13,7 @@ const CHECK = 'radial-gradient(circle, rgba(217,45,58,.95) 0%, rgba(217,45,58,.5
 const DOT = 'radial-gradient(circle, rgba(0,0,0,.35) 22%, transparent 24%)';
 const RING = 'radial-gradient(circle, transparent 58%, rgba(0,0,0,.35) 60%)';
 const PROMOTION_PIECES = ['q', 'r', 'b', 'n'];
+const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PIECE_GLYPH = { w: { q: '♕', r: '♖', b: '♗', n: '♘' }, b: { q: '♛', r: '♜', b: '♝', n: '♞' } };
 
 /**
@@ -62,7 +63,7 @@ export default function Board({ game, fen, orientation = 'white', myColor, onMov
     }
   }
   if (game.isCheck()) {
-    styles[findKingSquare(game, game.turn())] = { backgroundImage: CHECK };
+    styles[findKingSquare(game, game.turn())] = { backgroundImage: CHECK, backgroundRepeat: 'no-repeat', backgroundPosition: 'center', animation: 'check-pulse 600ms ease-out' };
   }
 
   return (
@@ -78,7 +79,7 @@ export default function Board({ game, fen, orientation = 'white', myColor, onMov
           lightSquareNotationStyle: { color: DARK, fontWeight: 600 },
           darkSquareNotationStyle: { color: LIGHT, fontWeight: 600 },
           dropSquareStyle: { boxShadow: 'inset 0 0 0 3px rgba(15,133,119,.85)' },
-          animationDurationInMs: 180,
+          animationDurationInMs: reducedMotion() ? 0 : 180,
           allowDrawingArrows: true,
           canDragPiece: ({ piece }) => Boolean(canMove) && piece.pieceType[0] === myColor && !promotion,
           onPieceDrop,
@@ -90,7 +91,12 @@ export default function Board({ game, fen, orientation = 'white', myColor, onMov
 
       {promotion && (
         <div className="absolute inset-0 z-40 flex items-center justify-center bg-text/40 backdrop-blur-[2px]">
-          <div className="flex gap-2 rounded-lg border border-border bg-surface p-3" role="dialog" aria-label="Choose promotion piece">
+          <div
+            className="modal-card flex gap-2 rounded-lg border border-border bg-surface p-3"
+            role="dialog"
+            aria-label="Choose promotion piece"
+            onKeyDown={(e) => e.key === 'Escape' && setPromotion(null)}
+          >
             {PROMOTION_PIECES.map((p) => (
               <button
                 key={p}

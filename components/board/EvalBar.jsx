@@ -28,7 +28,7 @@ export default function EvalBar({ evaluation, mate, orientation = 'white' }) {
       aria-valuenow={Math.round(share)}
       aria-valuetext={`${whiteAhead ? 'White' : 'Black'} ${label(evaluation, mate)}`}
     >
-      <div className="w-full bg-[#ededed] transition-[height] duration-500 ease-out" style={{ height: `${share}%` }} />
+      <div className="w-full bg-[#ededed] transition-[height] duration-500 ease-out motion-reduce:transition-none" style={{ height: `${share}%` }} />
       <span
         className={`absolute left-0 right-0 text-center font-mono text-[9px] font-semibold sm:text-[11px] ${labelAtBottom ? 'bottom-1' : 'top-1'} ${whiteAhead ? 'text-black' : 'text-[#ededed]'}`}
       >

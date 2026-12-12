@@ -78,8 +78,8 @@ export function useAnalysis(fen, { enabled = true, onResult } = {}) {
     const engine = engineRef.current;
     if (!engine || !enabled) return;
     if (!engine.isReady || searchingRef.current) {
+      // The running search ends within ANALYSIS_TIME_MS; stopping it early would credit a shallow score.
       queuedRef.current = fen;
-      if (searchingRef.current) engine.stop();
       return;
     }
     startRef.current(fen);

@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from 'react';
 import Link from 'next/link';
+import ConfirmButton from '@/components/game/ConfirmButton';
 import GameLayout from '@/components/game/GameLayout';
 import InviteCard from '@/components/game/InviteCard';
 import NotConfigured from '@/components/game/NotConfigured';
@@ -76,15 +77,15 @@ function Online({ gameId }) {
         <>
           <button className="btn-ghost flex-1" onClick={() => setFlipped((f) => !f)}>Flip</button>
           {!spectating && !result && !waiting && (
-            <button
+            <ConfirmButton
               className="btn-danger flex-1"
-              onClick={() => {
+              onConfirm={() => {
                 resign(myColor);
                 sendResign();
               }}
-            >
-              Resign
-            </button>
+              label="Resign"
+              confirmLabel="Confirm"
+            />
           )}
           <Link href="/play/friend" className="btn-ghost flex-1">New game</Link>
         </>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Engine from '@/lib/engine';
 
 /**
@@ -9,6 +9,7 @@ import Engine from '@/lib/engine';
  * `hold` delays the move (not the search) so the bot never cuts a meme short.
  */
 export function useBot({ bot, botColor, fen, active, hold = false, onMove }) {
+  const [failed, setFailed] = useState(false);
   const engineRef = useRef(null);
   const onMoveRef = useRef(onMove);
   const handlerRef = useRef(null); // receives the bestmove of the live search
@@ -24,6 +25,7 @@ export function useBot({ bot, botColor, fen, active, hold = false, onMove }) {
     const engine = new Engine();
     engineRef.current = engine;
     staleRef.current = 0;
+    engine.onFail = () => setFailed(true);
     engine.setOption('Skill Level', bot.skill);
     const off = engine.onMessage(({ bestMove }) => {
       if (!bestMove) return;
@@ -82,4 +84,6 @@ export function useBot({ bot, botColor, fen, active, hold = false, onMove }) {
       flush();
     }
   }, [hold]);
+
+  return { failed };
 }

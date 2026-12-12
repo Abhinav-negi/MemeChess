@@ -81,11 +81,30 @@ describe('selectMeme', () => {
 });
 
 describe('shouldShowMeme', () => {
-  it('skips small swings on quiet moves', () => {
-    const { game } = play(['e4']);
-    expect(shouldShowMeme({ game, quality: 'inaccuracy', evalLoss: 0.3 })).toBe(false);
-    expect(shouldShowMeme({ game, quality: 'inaccuracy', evalLoss: 0.8 })).toBe(true);
-    expect(shouldShowMeme({ game, quality: 'blunder', evalLoss: 3 })).toBe(true);
+  it('skips ordinary moves, including quiet best moves', () => {
+    const { game, move } = play(['e4']);
+    expect(shouldShowMeme({ game, move, quality: classifyMove(0.05), evalLoss: 0.05 })).toBe(false);
+    expect(shouldShowMeme({ game, move, quality: classifyMove(0.4), evalLoss: 0.4 })).toBe(false);
+  });
+
+  it('shows real swings either way', () => {
+    const { game, move } = play(['e4']);
+    expect(shouldShowMeme({ game, move, quality: classifyMove(0.8), evalLoss: 0.8 })).toBe(true);
+    expect(shouldShowMeme({ game, move, quality: classifyMove(-0.9), evalLoss: -0.9 })).toBe(true);
+    expect(shouldShowMeme({ game, move, quality: classifyMove(3), evalLoss: 3 })).toBe(true);
+  });
+
+  it('always shows special moves', () => {
+    const ep = play(['exd6'], 'rnbqkbnr/ppp1pppp/8/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 3');
+    expect(shouldShowMeme({ ...ep, quality: 'best', evalLoss: 0 })).toBe(true);
+  });
+
+  it('caps stalemate memes, kings first', () => {
+    const { game, move } = play(['Qb6'], 'k7/8/2Q5/8/8/8/PPPPPPPP/4K3 w - - 0 1');
+    expect(game.isStalemate()).toBe(true);
+    const sq = squares(selectMeme({ game, move }));
+    expect(sq.length).toBe(6);
+    expect(sq.slice(0, 2).sort()).toEqual(['a8', 'e1']);
   });
 });
 

@@ -6,7 +6,7 @@ import { Chessboard } from 'react-chessboard';
 import EvalBar from '@/components/board/EvalBar';
 import { squarePosition } from '@/components/board/MemeLayer';
 import { DARK, LAST_MOVE, LIGHT } from '@/components/board/Board';
-import { getRandomVideo, posterUrl } from '@/lib/memes/catalog';
+import { memeUrl, posterUrl } from '@/lib/memes/catalog';
 
 // Morphy vs Duke Karl / Count Isouard, Paris 1858: "The Opera Game".
 const OPERA_GAME =
@@ -47,14 +47,14 @@ export default function HeroDemo() {
   const videos = useMemo(
     () =>
       Object.fromEntries(
-        Object.entries(MOMENTS).map(([ply, m]) => [ply, m.memes.map(([cat, sq]) => ({ src: getRandomVideo(cat), sq }))])
+        Object.entries(MOMENTS).map(([ply, m]) => [ply, m.memes.map(([cat, sq]) => ({ src: memeUrl(cat, 1), sq }))])
       ),
     []
   );
   const [i, setI] = useState(START_PLY);
 
   useEffect(() => {
-    // Reduced motion: stay on the starting position.
+    // Reduced motion: hold the opening frame (ply 16).
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const atEnd = i === frames.length - 1;
     const hold = atEnd ? END_HOLD_MS : MOMENTS[i] ? MEME_HOLD_MS : MOVE_MS;
