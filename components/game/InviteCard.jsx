@@ -32,7 +32,7 @@ export default function InviteCard({ gameId }) {
           value={url}
           onFocus={(e) => e.target.select()}
           aria-label="Invite link"
-          className="h-10 min-w-0 flex-1 rounded-md border border-border bg-black px-3 font-mono text-xs text-text"
+          className="h-10 min-w-0 flex-1 rounded-md border border-border bg-bg px-3 font-mono text-xs text-text"
         />
         <button className="btn shrink-0" onClick={copy}>{copied ? 'Copied' : 'Copy'}</button>
       </div>

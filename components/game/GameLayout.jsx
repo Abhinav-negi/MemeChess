@@ -55,7 +55,7 @@ export default function GameLayout({ chess, orientation, myColor, onMove, showEv
         {panelTop}
         <div className="overflow-hidden rounded-lg border border-border bg-surface">
           <div className="flex items-center justify-between border-b border-border px-3 py-2">
-            <h2 className="text-xs font-semibold uppercase tracking-widest text-muted">Moves</h2>
+            <h2 className="text-sm font-semibold text-text">Moves</h2>
             <span
               key={history.length}
               className={`pill-in rounded-full border px-2 py-0.5 text-xs font-medium ${lastQuality ? PILL[lastQuality] : 'border-transparent text-muted'}`}

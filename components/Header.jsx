@@ -19,10 +19,10 @@ export default function Header() {
   useEffect(() => startMusicOnFirstGesture(), []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-black/80 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-border bg-bg/85 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-[1184px] items-center gap-2 px-4 sm:gap-8">
-        <Link href="/" className="whitespace-nowrap font-display text-[24px] uppercase leading-8 tracking-wide text-text">
-          Meme <span className="text-accent">Chess</span>
+        <Link href="/" className="whitespace-nowrap text-xl font-extrabold leading-8 tracking-tight text-text">
+          Meme Chess
         </Link>
         <nav className="ml-auto flex items-center gap-2 text-sm leading-6">
           {NAV.map((item) => {
@@ -31,7 +31,7 @@ export default function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`flex h-8 items-center whitespace-nowrap rounded-lg px-2 transition sm:px-4 ${active ? 'bg-raised text-text' : 'text-muted hover:text-text'}`}
+                className={`flex h-8 items-center whitespace-nowrap rounded-full px-2 transition sm:px-4 ${active ? 'bg-raised text-text' : 'text-muted hover:text-text'}`}
               >
                 <span className="sm:hidden">{item.short}</span>
                 <span className="hidden sm:inline">{item.label}</span>

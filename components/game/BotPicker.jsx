@@ -24,7 +24,7 @@ export default function BotPicker({ onStart }) {
               role="radio"
               aria-checked={selected}
               onClick={() => setBotId(bot.id)}
-              className={`group flex flex-col overflow-hidden rounded-lg border text-left transition ${selected ? 'border-accent bg-accent/5' : 'border-border bg-surface hover:border-[#333]'}`}
+              className={`group flex flex-col overflow-hidden rounded-lg border text-left transition ${selected ? 'border-accent bg-accent/5' : 'border-border bg-surface hover:border-text/30'}`}
             >
               <div className="relative aspect-square w-full overflow-hidden bg-raised">
                 <Image
@@ -34,7 +34,7 @@ export default function BotPicker({ onStart }) {
                   sizes="(min-width: 1024px) 200px, 45vw"
                   className="object-cover transition duration-300 group-hover:scale-105"
                 />
-                <span className="absolute left-2 top-2 rounded bg-black/70 px-2 py-0.5 font-mono text-xs text-text backdrop-blur">
+                <span className="absolute left-2 top-2 rounded bg-surface/90 px-2 py-0.5 font-mono text-xs text-text backdrop-blur">
                   {bot.elo}
                 </span>
               </div>
@@ -43,7 +43,7 @@ export default function BotPicker({ onStart }) {
                 <span className="text-xs text-muted">{bot.description}</span>
                 <span className="mt-auto pt-2 text-xs tracking-widest text-accent" aria-label={`Difficulty ${bot.stars} of 5`}>
                   {'★'.repeat(bot.stars)}
-                  <span className="text-[#333]">{'★'.repeat(5 - bot.stars)}</span>
+                  <span className="text-border">{'★'.repeat(5 - bot.stars)}</span>
                 </span>
               </div>
             </button>

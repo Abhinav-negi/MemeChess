@@ -5,11 +5,11 @@ import { Chessboard } from 'react-chessboard';
 import MemeLayer from './MemeLayer';
 import { findKingSquare } from '@/lib/memes/detectors';
 
-const LIGHT = '#b7c0c8';
-const DARK = '#4b5563';
-const LAST_MOVE = 'rgba(127, 216, 88, 0.35)';
-const SELECTED = 'rgba(127, 216, 88, 0.55)';
-const CHECK = 'radial-gradient(circle, rgba(255,77,79,.95) 0%, rgba(255,77,79,.5) 45%, transparent 75%)';
+export const LIGHT = '#e6eaf0';
+export const DARK = '#7c8da3';
+export const LAST_MOVE = 'rgba(15, 133, 119, 0.32)';
+const SELECTED = 'rgba(15, 133, 119, 0.5)';
+const CHECK = 'radial-gradient(circle, rgba(217,45,58,.95) 0%, rgba(217,45,58,.5) 45%, transparent 75%)';
 const DOT = 'radial-gradient(circle, rgba(0,0,0,.35) 22%, transparent 24%)';
 const RING = 'radial-gradient(circle, transparent 58%, rgba(0,0,0,.35) 60%)';
 const PROMOTION_PIECES = ['q', 'r', 'b', 'n'];
@@ -77,7 +77,7 @@ export default function Board({ game, fen, orientation = 'white', myColor, onMov
           darkSquareStyle: { backgroundColor: DARK },
           lightSquareNotationStyle: { color: DARK, fontWeight: 600 },
           darkSquareNotationStyle: { color: LIGHT, fontWeight: 600 },
-          dropSquareStyle: { boxShadow: 'inset 0 0 0 3px rgba(127,216,88,.8)' },
+          dropSquareStyle: { boxShadow: 'inset 0 0 0 3px rgba(15,133,119,.85)' },
           animationDurationInMs: 180,
           allowDrawingArrows: true,
           canDragPiece: ({ piece }) => Boolean(canMove) && piece.pieceType[0] === myColor && !promotion,
@@ -89,7 +89,7 @@ export default function Board({ game, fen, orientation = 'white', myColor, onMov
       <MemeLayer memes={memes} orientation={orientation} onEnd={onMemeEnd} />
 
       {promotion && (
-        <div className="absolute inset-0 z-40 flex items-center justify-center bg-black/70 backdrop-blur-[2px]">
+        <div className="absolute inset-0 z-40 flex items-center justify-center bg-text/40 backdrop-blur-[2px]">
           <div className="flex gap-2 rounded-lg border border-border bg-surface p-3" role="dialog" aria-label="Choose promotion piece">
             {PROMOTION_PIECES.map((p) => (
               <button
@@ -99,7 +99,7 @@ export default function Board({ game, fen, orientation = 'white', myColor, onMov
                   setPromotion(null);
                   onMove({ ...promotion, promotion: p });
                 }}
-                className="flex h-16 w-16 items-center justify-center rounded-md bg-raised text-5xl leading-none text-text transition hover:bg-accent hover:text-black"
+                className="flex h-16 w-16 items-center justify-center rounded-md bg-raised text-5xl leading-none text-text transition hover:bg-accent hover:text-white"
                 aria-label={`Promote to ${{ q: 'queen', r: 'rook', b: 'bishop', n: 'knight' }[p]}`}
               >
                 {PIECE_GLYPH[myColor ?? 'w'][p]}

@@ -5,6 +5,7 @@ import { Chess } from 'chess.js';
 import { Chessboard } from 'react-chessboard';
 import EvalBar from '@/components/board/EvalBar';
 import { squarePosition } from '@/components/board/MemeLayer';
+import { DARK, LAST_MOVE, LIGHT } from '@/components/board/Board';
 import { getRandomVideo, posterUrl } from '@/lib/memes/catalog';
 
 // Morphy vs Duke Karl / Count Isouard, Paris 1858: "The Opera Game".
@@ -64,7 +65,7 @@ export default function HeroDemo() {
   const { fen, last, ply } = frames[i];
   const moment = MOMENTS[ply];
   const evaluation = EVALS[ply];
-  const highlight = last ? { [last.from]: { background: 'rgba(127,216,88,.35)' }, [last.to]: { background: 'rgba(127,216,88,.35)' } } : {};
+  const highlight = last ? { [last.from]: { background: LAST_MOVE }, [last.to]: { background: LAST_MOVE } } : {};
   const moveNo = Math.ceil(ply / 2);
   const readout = last ? `${moveNo}.${last.color === 'b' ? '..' : ''} ${last.san.replace(/[+#]$/, '')}${moment?.glyph ?? (last.san.match(/[+#]$/)?.[0] ?? '')}` : 'Paris, 1858';
 
@@ -74,14 +75,14 @@ export default function HeroDemo() {
         <div className="w-6 shrink-0" aria-hidden>
           <EvalBar evaluation={evaluation} mate={evaluation >= 100 ? 1 : null} />
         </div>
-        <div className="relative min-w-0 flex-1 overflow-hidden rounded-lg border border-border" aria-hidden>
+        <div className="relative min-w-0 flex-1 overflow-hidden rounded-md border border-border shadow-[0_24px_48px_-24px_rgba(20,22,27,.35)]" aria-hidden>
           <Chessboard
             options={{
               id: 'hero-board',
               position: fen,
               squareStyles: highlight,
-              lightSquareStyle: { backgroundColor: '#b7c0c8' },
-              darkSquareStyle: { backgroundColor: '#4b5563' },
+              lightSquareStyle: { backgroundColor: LIGHT },
+              darkSquareStyle: { backgroundColor: DARK },
               showNotation: false,
               allowDragging: false,
               animationDurationInMs: 400,
@@ -96,7 +97,7 @@ export default function HeroDemo() {
         </div>
       </div>
       <figcaption className="mt-4 flex items-center justify-between pl-8 font-mono text-sm leading-6">
-        <span className="text-muted">Morphy · The Opera Game</span>
+        <span className="text-muted">Morphy, the Opera Game</span>
         <span key={ply} className={`pill-in ${moment ? 'text-accent' : 'text-text'}`}>{readout}</span>
       </figcaption>
     </figure>

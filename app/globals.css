@@ -1,22 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #000000;
-  --color-surface: #0a0a0a;
-  --color-raised: #141414;
-  --color-border: #1f1f1f;
-  --color-text: #ededed;
-  --color-muted: #8a8a8a;
-  --color-accent: #7fd858;
-  --color-danger: #ff4d4f;
-  --color-warn: #f5a524;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
-  --font-display: var(--font-anton), Impact, 'Arial Narrow Bold', sans-serif;
+  /* Light analysis-board palette; colour only carries chess meaning (!! teal, ?? red, ?! amber). */
+  --color-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-raised: #eceef2;
+  --color-border: #dde1e7;
+  --color-text: #14161b;
+  --color-muted: #636975;
+  --color-accent: #0f8577;
+  --color-danger: #d92d3a;
+  --color-warn: #b86e00;
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
@@ -37,13 +38,13 @@ body {
 
 @layer components {
   .btn {
-    @apply inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-accent px-4 text-sm font-semibold leading-6 text-black transition hover:brightness-110 active:brightness-95 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-text px-5 text-sm font-semibold leading-6 text-bg transition hover:bg-[#2a2d35] active:bg-black disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-ghost {
-    @apply inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-border bg-raised px-4 text-sm font-medium leading-6 text-text transition hover:border-[#333] hover:bg-[#1a1a1a] disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-border bg-surface px-5 text-sm font-medium leading-6 text-text transition hover:border-text/40 disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-danger {
-    @apply inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-border bg-raised px-4 text-sm font-medium leading-6 text-danger transition hover:border-danger/50 hover:bg-danger/10;
+    @apply inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-border bg-surface px-5 text-sm font-medium leading-6 text-danger transition hover:border-danger/50 hover:bg-danger/10;
   }
   .card {
     @apply rounded-lg border border-border bg-surface;

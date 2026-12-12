@@ -1,27 +1,28 @@
-import { Anton, Inter, JetBrains_Mono } from 'next/font/google';
+import { Bricolage_Grotesque } from 'next/font/google';
 import Header from '@/components/Header';
+import { SITE_URL } from '@/lib/site';
 import './globals.css';
 
-const inter = Inter({ variable: '--font-inter', subsets: ['latin'] });
-const jetbrains = JetBrains_Mono({ variable: '--font-jetbrains', subsets: ['latin'] });
-// Impact-style meme caption face, used for headlines only.
-const anton = Anton({ variable: '--font-anton', weight: '400', subsets: ['latin'] });
+// One family for everything: heavy and tight for headlines, regular for UI.
+const bricolage = Bricolage_Grotesque({ variable: '--font-bricolage', subsets: ['latin'] });
+
+const description =
+  'Free chess against Stockfish bots (300 to 2700 Elo) where every blunder, fork and checkmate plays a meme on the board. No sign-up. Play a bot or send a friend a link.';
 
 export const metadata = {
-  title: { default: 'Meme Chess', template: '%s · Meme Chess' },
-  description: 'Chess where every blunder, fork and checkmate gets a meme. Play the bot or send a friend a link.',
-  openGraph: {
-    title: 'Meme Chess',
-    description: 'Chess where every blunder gets a meme.',
-    type: 'website',
-  },
+  metadataBase: new URL(SITE_URL),
+  title: { default: 'Meme Chess: play chess vs Stockfish, every blunder gets a meme', template: '%s · Meme Chess' },
+  description,
+  alternates: { canonical: '/' },
+  openGraph: { title: 'Meme Chess', description, type: 'website', siteName: 'Meme Chess' },
+  twitter: { card: 'summary_large_image' },
 };
 
-export const viewport = { themeColor: '#000000' };
+export const viewport = { themeColor: '#f6f7f9' };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrains.variable} ${anton.variable}`}>
+    <html lang="en" className={bricolage.variable}>
       <body className="min-h-dvh bg-bg">
         <Header />
         <main>{children}</main>

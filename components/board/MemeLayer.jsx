@@ -66,7 +66,7 @@ function MemeVideo({ meme, muted, style, onEnd }) {
         preload="auto"
         onEnded={() => onEnd(meme.id)}
         onError={() => onEnd(meme.id)}
-        className="h-full w-full bg-black object-cover ring-2 ring-inset ring-accent shadow-[0_0_18px_rgba(127,216,88,.35)]"
+        className="h-full w-full bg-black object-cover ring-2 ring-inset ring-accent shadow-[0_8px_24px_rgba(20,22,27,.35)]"
       />
     </div>
   );

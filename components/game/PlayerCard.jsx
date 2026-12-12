@@ -21,7 +21,7 @@ export default function PlayerCard({ name, subtitle, avatar, img, color, history
   return (
     <div className="flex h-12 items-center gap-3">
       <div
-        className={`flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-md border text-lg ${active ? 'border-accent' : 'border-border'} ${color === 'w' ? 'bg-[#ededed] text-black' : 'bg-raised'}`}
+        className={`flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-md border text-lg ${active ? 'border-accent' : 'border-border'} ${color === 'w' ? 'bg-surface text-text' : 'bg-text text-bg'}`}
         aria-hidden
       >
         {img ? <Image src={img} alt="" width={36} height={36} className="h-full w-full object-cover" /> : avatar}
