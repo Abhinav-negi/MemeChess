@@ -1,4 +1,5 @@
 import { Bricolage_Grotesque } from 'next/font/google';
+import Script from 'next/script';
 import Header from '@/components/Header';
 import { SITE_URL } from '@/lib/site';
 import './globals.css';
@@ -25,6 +26,8 @@ export default function RootLayout({ children }) {
       <body className="min-h-dvh bg-bg">
         <Header />
         <main>{children}</main>
+        {/* Vercel Web Analytics: cookieless visit counts, served from this site; it also counts client-side page changes */}
+        {process.env.NODE_ENV === 'production' && <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />}
       </body>
     </html>
   );
