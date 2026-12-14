@@ -1,6 +1,8 @@
 # MemeChess
 
-**▶ Play it now: https://memechess-psi.vercel.app**
+**▶ Play it now: [memechess-psi.vercel.app](https://memechess-psi.vercel.app)**
+
+![Meme Chess home page](docs/screenshot.png)
 
 Chess where the engine roasts you. Stockfish evaluates every move. When the evaluation swings (a blunder, a best move, a fork, a check, a checkmate), a meme video plays **on the square of the last move**.
 
